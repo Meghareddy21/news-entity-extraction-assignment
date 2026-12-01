@@ -124,3 +124,7 @@ requirements.txt
 - Part B (B1 scores and B2 query): [outputs/part_b_output.txt](outputs/part_b_output.txt)
 - Part B2 graph picture: see `graph.png` below
 - Tests (7 passed): [outputs/tests_output.txt](outputs/tests_output.txt)
+
+> **Note on sample data:** The assignment gave only the pattern (Article mentions Person/Organization, Person worksAt Organization, Organization locatedIn Location), not real articles. The names in Part B (Maria Gomez, Li Wei, Northwind Logistics, Acme Freight, Denver) and the article titles are **made-up sample data** that I created to demonstrate the graph and the query.
+
+- Part B2 graph as text: [outputs/part_b2_graph_text.txt](outputs/part_b2_graph_text.txt) (run `python print_graph.py`)
