@@ -1,0 +1,55 @@
+B1. Evaluation
+{
+  "people": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "organizations": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
+  },
+  "locations": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+  },
+  "overall_micro": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666
+  },
+  "overall_type_blind": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  }
+}
+
+B2. Organizations mentioned in the same article as 'Maria Gomez':
+{
+  "Acme Freight": [
+    "Logistics Leaders Meet at Industry Summit"
+  ],
+  "Northwind Logistics": [
+    "Northwind Logistics Announces Denver Partnership"
+  ]
+}
+
+Cypher version:
+MATCH (p:Person {name: $person})<-[:MENTIONS]-(a:Article)-[:MENTIONS]->(o:Organization)
+RETURN o.name AS organization, collect(DISTINCT a.title) AS articles
+ORDER BY organization;

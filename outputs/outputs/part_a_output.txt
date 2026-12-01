@@ -1,0 +1,11 @@
+Cleaned articles (5 -> 4):
+  {'title': 'City Council Approves New Transit Line', 'topic': 'local', 'date': '2026-08-01'}
+  {'title': 'Tech Firm Announces Layoffs', 'topic': 'business', 'date': '2026-08-03'}
+  {'title': 'Regional Team Wins Championship', 'topic': 'sports', 'date': '2026-08-06'}
+  {'title': 'Tech Firm Opens New Office', 'topic': 'business', 'date': '2026-08-09'}
+
+Articles per topic per calendar week (Monday-Sunday):
+week_start  week_end    topic     count
+2026-07-27  2026-08-02  local     1
+2026-08-03  2026-08-09  business  2
+2026-08-03  2026-08-09  sports    1
