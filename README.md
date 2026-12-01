@@ -125,6 +125,57 @@ requirements.txt
 - Part B2 graph picture: see `graph.png` below
 - Tests (7 passed): [outputs/tests_output.txt](outputs/tests_output.txt)
 
-> **Note on sample data:** The assignment gave only the pattern (Article mentions Person/Organization, Person worksAt Organization, Organization locatedIn Location), not real articles. The names in Part B (Maria Gomez, Li Wei, Northwind Logistics, Acme Freight, Denver) and the article titles are **made-up sample data** that I created to demonstrate the graph and the query.
+  ## Results (real output from running the code)
+
+> **Note on sample data:** The assignment gave only the pattern, not real articles. The names and titles in Part B (Maria Gomez, Li Wei, Northwind Logistics, Acme Freight, Denver) and the example "reference" and "LLM output" lists are **made-up sample data** that I created to demonstrate the method.
+
+### Part A: cleaned articles and weekly counts (`python part_a.py`)
+```
+Cleaned articles (5 -> 4):
+  {'title': 'City Council Approves New Transit Line', 'topic': 'local', 'date': '2026-08-01'}
+  {'title': 'Tech Firm Announces Layoffs', 'topic': 'business', 'date': '2026-08-03'}
+  {'title': 'Regional Team Wins Championship', 'topic': 'sports', 'date': '2026-08-06'}
+  {'title': 'Tech Firm Opens New Office', 'topic': 'business', 'date': '2026-08-09'}
+
+Articles per topic per calendar week (Monday-Sunday):
+week_start  week_end    topic     count
+2026-07-27  2026-08-02  local     1
+2026-08-03  2026-08-09  business  2
+2026-08-03  2026-08-09  sports    1
+```
+Five articles became four because one was a duplicate (same title and same date written in two formats).
+
+### Part B1: precision and recall (`python part_b.py`)
+| Group | Correct (TP) | Wrong extra (FP) | Missed (FN) | Precision | Recall |
+|---|---|---|---|---|---|
+| People | 1 | 0 | 0 | 1.0 | 1.0 |
+| Organizations | 1 | 1 | 0 | 0.5 | 1.0 |
+| Locations | 0 | 0 | 1 | n/a (nothing predicted) | 0.0 |
+| **Overall** | 2 | 1 | 1 | 0.67 | 0.67 |
+| Overall ignoring type | | | | 1.0 | 1.0 |
+
+### Part B2: organizations in the same article as Maria Gomez
+```
+Acme Freight        <- Logistics Leaders Meet at Industry Summit
+Northwind Logistics <- Northwind Logistics Announces Denver Partnership
+```
+
+**Graph picture** (`python draw_graph.py`; the organizations outlined in red are the answer):
+
+![Part B2 knowledge graph](graph.png)
+
+**Graph as text** (`python print_graph.py`, full output in [outputs/part_b2_graph_text.txt](outputs/part_b2_graph_text.txt)):
+```
+Maria Gomez
+  --[worksAt]--> Northwind Logistics
+        --[locatedIn]--> Denver
+Li Wei
+  --[worksAt]--> Acme Freight
+```
+
+**Tests:** `python -m pytest -q` gives `7 passed`.
+
+Full raw outputs: [part_a_output.txt](outputs/part_a_output.txt), [part_b_output.txt](outputs/part_b_output.txt), [tests_output.txt](outputs/tests_output.txt).
+
 
 - Part B2 graph as text: [outputs/part_b2_graph_text.txt](outputs/part_b2_graph_text.txt) (run `python print_graph.py`)
