@@ -119,3 +119,8 @@ data/articles.json         the Part A input
 tests/test_assignment.py   7 tests
 requirements.txt
 ```
+## Real outputs (run on my own computer)
+- Part A: [outputs/part_a_output.txt](outputs/part_a_output.txt)
+- Part B (B1 scores and B2 query): [outputs/part_b_output.txt](outputs/part_b_output.txt)
+- Part B2 graph picture: see `graph.png` below
+- Tests (7 passed): [outputs/tests_output.txt](outputs/tests_output.txt)
