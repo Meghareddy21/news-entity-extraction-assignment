@@ -1,0 +1,29 @@
+PART B2 - KNOWLEDGE GRAPH (sample data)
+
+NODES
+  Article      : Northwind Logistics Announces Denver Partnership; Logistics Leaders Meet at Industry Summit; Acme Freight Opens Hub
+  Person       : Maria Gomez; Li Wei
+  Organization : Northwind Logistics; Acme Freight
+  Location     : Denver
+
+EDGES  (from --[relationship]--> to)
+  Northwind Logistics  --[locatedIn]-->  Denver
+  Acme Freight Opens Hub  --[mentions]-->  Acme Freight
+  Acme Freight Opens Hub  --[mentions]-->  Li Wei
+  Logistics Leaders Meet at Industry Summit  --[mentions]-->  Maria Gomez
+  Logistics Leaders Meet at Industry Summit  --[mentions]-->  Acme Freight
+  Northwind Logistics Announces Denver Partnership  --[mentions]-->  Maria Gomez
+  Northwind Logistics Announces Denver Partnership  --[mentions]-->  Northwind Logistics
+  Li Wei  --[worksAt]-->  Acme Freight
+  Maria Gomez  --[worksAt]-->  Northwind Logistics
+
+GRAPH AS A TREE (person -> organization -> location)
+Maria Gomez
+  --[worksAt]--> Northwind Logistics
+        --[locatedIn]--> Denver
+Li Wei
+  --[worksAt]--> Acme Freight
+
+QUERY: organizations in the same article as 'Maria Gomez'
+  Acme Freight  <- Logistics Leaders Meet at Industry Summit
+  Northwind Logistics  <- Northwind Logistics Announces Denver Partnership
